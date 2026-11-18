@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <AssemblyName>Flowgear.Samples.MutualTls</AssemblyName>
+    <AssemblyVersion>0.0.0.1</AssemblyVersion>
+    <RootNamespace>Flowgear.Samples.MutualTls</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Flowgear.Sdk" Version="[2.0.0]" />
+  </ItemGroup>
+</Project>
