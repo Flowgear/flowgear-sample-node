@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="AcmeCrm.Tests/AcmeCrm.Tests.csproj" />
+  <Project Path="AcmeCrm/AcmeCrm.csproj" />
+  <Project Path="BusinessDays.Tests/BusinessDays.Tests.csproj" />
+  <Project Path="BusinessDays/BusinessDays.csproj" />
+  <Project Path="OrderPricing.Tests/OrderPricing.Tests.csproj" />
+  <Project Path="OrderPricing/OrderPricing.csproj" />
+</Solution>
