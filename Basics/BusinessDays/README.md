@@ -44,4 +44,4 @@ Both Methods fail the Step with a message that says what to change when `EndDate
 
 ## Try it
 
-Publish the Node as described in the [repository README](../README.md), then add **Sample Business Days → Count Business Days** to a Workflow. Set `StartDate` to a Monday and `EndDate` to the Sunday after it. `BusinessDays` is 5.
+Publish the Node as described in the [repository README](../../README.md), then add **Sample Business Days → Count Business Days** to a Workflow. Set `StartDate` to a Monday and `EndDate` to the Sunday after it. `BusinessDays` is 5.

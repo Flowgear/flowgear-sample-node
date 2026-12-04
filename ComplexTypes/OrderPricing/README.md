@@ -56,4 +56,4 @@ Problems with the order as a whole still fail the Step: a missing order, a tax r
 
 ## Try it
 
-Publish the Node as described in the [repository README](../README.md), add **Sample Order Pricing → Price Order** to a Workflow, map the example order above into `Order`, and choose `Gold` for `CustomerTier`.
+Publish the Node as described in the [repository README](../../README.md), add **Sample Order Pricing → Price Order** to a Workflow, map the example order above into `Order`, and choose `Gold` for `CustomerTier`.

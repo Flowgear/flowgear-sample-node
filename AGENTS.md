@@ -9,14 +9,14 @@ Run from the repository root with the .NET 10 SDK:
 ```bash
 dotnet build FlowgearSampleNodes.slnx
 dotnet test FlowgearSampleNodes.slnx
-dotnet publish <Project>/<Project>.csproj --configuration Release --output artifacts/<Project>/publish
+dotnet publish <Topic>/<Project>/<Project>.csproj --configuration Release --output artifacts/<Project>/publish
 ```
 
 Run the tests after every change. The package to upload is a ZIP of the **contents** of `artifacts/<Project>/publish`, with the Node assembly at the root.
 
 ## Layout
 
-Each sample is a self-contained Node project (`BusinessDays`, `OrderPricing`, `AcmeCrm`) with a matching `.Tests` project, its own `README.md`, and one constants file (`<Name>Constants.cs`). Keep them independent: no shared projects or `Directory.Build.props`, so any one can be copied out on its own. Keep each project's README in step with its public surface. Add new projects to `FlowgearSampleNodes.slnx`.
+Each sample sits in a topic folder named for the main idea it shows: `Basics/BusinessDays`, `ComplexTypes/OrderPricing` and `OAuthConnector/AcmeCrm`. Each is a self-contained Node project with a matching `.Tests` project beside it in the same topic folder, its own `README.md`, and one constants file (`<Name>Constants.cs`). Keep them independent: no shared projects or `Directory.Build.props`, so any one can be copied out on its own. Keep each project's README in step with its public surface. Put a new sample in the topic folder that matches its main idea, or a new topic folder, and add both projects to `FlowgearSampleNodes.slnx` under that folder.
 
 ## How a Node is defined
 
@@ -41,7 +41,7 @@ Flowgear finds a Node by reflecting over the published assembly for public class
 * The display name becomes the Step's Parameter name and the key used by templates. Use PascalCase without spaces, for example `StartDate`. Use the same convention for `returnValueName` and `[FgReturn]` names.
 * Give optional Parameters both a C# default value and `[DefaultValue(...)]` from `System.ComponentModel`; the designer reads the attribute. For `decimal`, use `[DefaultValue(typeof(decimal), "15")]`.
 * Enum Parameters are shown as drop-down lists. A mapped value can still be a number outside the enum, so check `Enum.IsDefined` and throw an `ArgumentException` that lists the choices. Make each enum its own Parameter, not a property of an object Parameter: an enum nested in an object currently accepts only the number, not the name. `ParameterDisplayAs.Multiline` suits long text.
-* Return a list of strings as one CSV value (`First, Second, Third`), quoting items that contain a comma or a double quote. See `OrderPricing/Csv.cs`.
+* Return a list of strings as one CSV value (`First, Second, Third`), quoting items that contain a comma or a double quote. See `ComplexTypes/OrderPricing/Csv.cs`.
 * Object Parameters are ordinary classes with a parameterless constructor and public get/set properties. Their properties, including nested objects and lists, become fields in the designer.
 * Flowgear supplies these Parameters itself; they are hidden from the designer:
   * `CancellationToken`: accept one in every Method and pass it to every async call.
@@ -98,7 +98,7 @@ Flowgear finds a Node by reflecting over the published assembly for public class
 ## Tests
 
 * MSTest 4 in the matching `.Tests` project. Call Methods directly as ordinary C#: create the Node, build any Connection in code and await the Method.
-* Keep test-only members out of production classes. For HTTP, the Connection exposes `protected internal virtual HttpClient GetHttpClient()`, and a test subclass overrides it with a client built on a fake `HttpMessageHandler` (see `AcmeCrm.Tests/AcmeCrmTestConnection.cs` and `FakeAcmeCrm.cs`). Tests must not call real services.
+* Keep test-only members out of production classes. For HTTP, the Connection exposes `protected internal virtual HttpClient GetHttpClient()`, and a test subclass overrides it with a client built on a fake `HttpMessageHandler` (see `OAuthConnector/AcmeCrm.Tests/AcmeCrmTestConnection.cs` and `FakeAcmeCrm.cs`). Tests must not call real services.
 * Cover validation, return shapes, exact error messages, streaming (what happens before and after the Method returns), paging limits, input disposal, cancellation and token refresh. Use `Assert.ThrowsExactly` and `Assert.ThrowsExactlyAsync`.
 * Retrieve every template in full through the Node's GetTemplates Methods and check the whole property tree: scalars have a `Sample`, collections have child `Properties` and no `Sample` or `Value`.
 * Tests cannot reproduce how the Runtime supplies Connections, delegates or logging, so test the published Node in a development Workflow before using it in production.

@@ -6,13 +6,13 @@ For the full walkthrough of creating, testing and publishing a Node, see [Custom
 
 ## The samples
 
-Start with the sample closest to the Node you want to build.
+Each sample sits in a folder named for the main idea it shows. Start with the one closest to the Node you want to build.
 
-| Sample | What it does | Read it to learn |
-| --- | --- | --- |
-| [Business Days](BusinessDays/README.md) | Counts working days between two dates, and adds working days to a date. | The basics: a Node class, Methods, scalar Parameters and returns, default values, enum drop-down lists. |
-| [Order Pricing](OrderPricing/README.md) | Prices an order with line discounts, a customer-tier discount and tax. | Passing a nested object in, processing it, and returning several values, including lists. Reporting problems as warnings instead of failing. |
-| [Acme CRM](AcmeCrm/README.md) | Lists and bulk-upserts contacts in a made-up CRM with an OAuth API. | Connections: OAuth sign-in, connection tests, acquiring metadata, refreshing tokens safely with delegates. Streaming, paging, batching, per-record results, logging and templates. |
+| Folder | Sample | What it does | Read it to learn |
+| --- | --- | --- | --- |
+| `Basics` | [Business Days](Basics/BusinessDays/README.md) | Counts working days between two dates, and adds working days to a date. | The basics: a Node class, Methods, scalar Parameters and returns, default values, enum drop-down lists. |
+| `ComplexTypes` | [Order Pricing](ComplexTypes/OrderPricing/README.md) | Prices an order with line discounts, a customer-tier discount and tax. | Passing a nested object in, processing it, and returning several values, including lists. Reporting problems as warnings instead of failing. |
+| `OAuthConnector` | [Acme CRM](OAuthConnector/AcmeCrm/README.md) | Lists and bulk-upserts contacts in a made-up CRM with an OAuth API. | Connections: OAuth sign-in, connection tests, acquiring metadata, refreshing tokens safely with delegates. Streaming, paging, batching, per-record results, logging and templates. |
 
 ### Which SDK features each sample uses
 
@@ -37,15 +37,18 @@ Start with the sample closest to the Node you want to build.
 
 ```text
 FlowgearSampleNodes.slnx      Builds and tests every sample
-BusinessDays/                 A Node project: what you publish
-BusinessDays.Tests/           Its MSTest unit tests
-OrderPricing/
-OrderPricing.Tests/
-AcmeCrm/
-AcmeCrm.Tests/
+Basics/                       Scalar Parameters and returns
+  BusinessDays/               A Node project: what you publish
+  BusinessDays.Tests/         Its MSTest unit tests
+ComplexTypes/                 Nested objects and lists in and out
+  OrderPricing/
+  OrderPricing.Tests/
+OAuthConnector/               A Connection with OAuth, metadata and templates
+  AcmeCrm/
+  AcmeCrm.Tests/
 ```
 
-Each Node project is self-contained, with its own `.csproj`, icon, README and constants file (`<Name>Constants.cs`) holding its names, limits and messages, so you can copy one folder and its tests into your own repository.
+Each Node project is self-contained, with its own `.csproj`, icon, README and constants file (`<Name>Constants.cs`) holding its names, limits and messages, so you can copy one Node folder and its tests into your own repository.
 
 ## Build and test
 
@@ -62,14 +65,14 @@ The tests call each Method as ordinary C#. The Acme CRM tests replace the API wi
 Publish one Node project in Release configuration, then zip the **contents** of its publish folder. The Node assembly must be at the root of the ZIP, not inside a folder. For example, for Business Days:
 
 ```bash
-dotnet publish BusinessDays/BusinessDays.csproj --configuration Release --output artifacts/BusinessDays/publish
+dotnet publish Basics/BusinessDays/BusinessDays.csproj --configuration Release --output artifacts/BusinessDays/publish
 cd artifacts/BusinessDays/publish && zip -r ../BusinessDays.1.0.0.0.zip . && cd ../../..
 ```
 
 On Windows PowerShell:
 
 ```powershell
-dotnet publish BusinessDays/BusinessDays.csproj --configuration Release --output artifacts/BusinessDays/publish
+dotnet publish Basics/BusinessDays/BusinessDays.csproj --configuration Release --output artifacts/BusinessDays/publish
 Compress-Archive -Path .\artifacts\BusinessDays\publish\* -DestinationPath .\artifacts\BusinessDays\BusinessDays.1.0.0.0.zip -Force
 ```
 
