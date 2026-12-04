@@ -25,7 +25,7 @@ Flowgear finds a Node by reflecting over the published assembly for public class
 ### Node class
 
 * `public sealed`, a public parameterless constructor, and no state kept between calls.
-* `[FgNode(id, displayName, supportedClusters, logo)]`. `id` must start with `v2.` and is permanent once published: do not change it on an existing Node. Keep `displayName` to 40 characters or fewer. `logo` is the file name of a 64×64 PNG or SVG included as an `EmbeddedResource`.
+* `[FgNode(id, displayName, supportedClusters, logo)]`. `id` must start with `v2.` and is permanent once published: do not change it on an existing Node. Keep `displayName` to 40 characters or fewer. `logo` is the file name of a 64×64 PNG or SVG included as an `EmbeddedResource`, with a matching `<None Remove="...">` so the SDK does not also list it as a None item. Use `SupportedClusters.Anywhere` unless the Node needs services available only in the cloud, such as Flowgear-managed email, then use `CloudRuntime`. The value only controls which Workflows may use the Node: one with a cluster key runs on a local runtime, one without runs in the cloud.
 
 ### Invoke Methods
 

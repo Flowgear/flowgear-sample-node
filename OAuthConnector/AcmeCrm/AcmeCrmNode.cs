@@ -20,6 +20,13 @@ namespace Flowgear.Samples.AcmeCrm;
 /// returns. A bad Connection or bad first record therefore fails the Step that received it,
 /// not the Step that first reads a result.
 /// </para>
+/// <para>
+/// <see cref="SupportedClusters.Anywhere"/> lets Workflows on the cloud runtime and on local
+/// runtimes use the Node. A local runtime can reach the API whenever its network allows, and a
+/// Connector for an on-premises system needs one. Restrict a Node to
+/// <see cref="SupportedClusters.CloudRuntime"/> only when it needs services available only in
+/// the cloud.
+/// </para>
 /// </remarks>
 [FgNode("v2.SampleAcmeCrm", "Sample Acme CRM", SupportedClusters.Anywhere, "acme-crm.svg")]
 public sealed class AcmeCrmNode

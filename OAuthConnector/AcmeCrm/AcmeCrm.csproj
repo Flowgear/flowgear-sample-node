@@ -18,7 +18,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- Flowgear finds the FgNode Logo by file name among the assembly's embedded resources. -->
+    <!-- Flowgear finds the FgNode Logo by file name among the assembly's embedded resources.
+         The SDK also lists every file in the project folder as None, so remove the logo there
+         to keep it to one item. -->
+    <None Remove="acme-crm.svg" />
     <EmbeddedResource Include="acme-crm.svg" />
   </ItemGroup>
 

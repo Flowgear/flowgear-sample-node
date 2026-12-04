@@ -7,8 +7,16 @@ namespace Flowgear.Samples.BusinessDays;
 /// The simplest kind of Node: scalar values in, a single scalar value out, and no Connection.
 /// </summary>
 /// <remarks>
+/// <para>
 /// Flowgear creates the class through its public parameterless constructor, so keep it
 /// stateless. Everything a Method needs arrives through its Parameters.
+/// </para>
+/// <para>
+/// <see cref="SupportedClusters.Anywhere"/> lets Workflows on the cloud runtime and on local
+/// runtimes use the Node. It is a pure calculation with no Connection, so it behaves the same on
+/// both. Use <see cref="SupportedClusters.CloudRuntime"/> only for a Node that needs services
+/// available only in the cloud.
+/// </para>
 /// </remarks>
 [FgNode("v2.SampleBusinessDays", "Sample Business Days", SupportedClusters.Anywhere, "business-days.svg")]
 public sealed class BusinessDaysNode

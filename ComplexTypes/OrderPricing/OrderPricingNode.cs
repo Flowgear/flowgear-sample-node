@@ -6,6 +6,11 @@ namespace Flowgear.Samples.OrderPricing;
 /// <summary>
 /// Takes a structured object, processes it, and returns a structured result with several values.
 /// </summary>
+/// <remarks>
+/// <see cref="SupportedClusters.Anywhere"/> lets Workflows on the cloud runtime and on local
+/// runtimes use the Node. Pricing is a pure calculation with no Connection, so it behaves the same
+/// on both.
+/// </remarks>
 [FgNode("v2.SampleOrderPricing", "Sample Order Pricing", SupportedClusters.Anywhere, "order-pricing.svg")]
 public sealed class OrderPricingNode
 {
