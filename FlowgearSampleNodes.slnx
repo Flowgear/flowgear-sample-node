@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/Basics/">
+    <Project Path="Basics/BusinessDays.Tests/BusinessDays.Tests.csproj" />
+    <Project Path="Basics/BusinessDays/BusinessDays.csproj" />
+  </Folder>
+  <Folder Name="/ComplexTypes/">
+    <Project Path="ComplexTypes/OrderPricing.Tests/OrderPricing.Tests.csproj" />
+    <Project Path="ComplexTypes/OrderPricing/OrderPricing.csproj" />
+  </Folder>
+  <Folder Name="/OAuthConnector/">
+    <Project Path="OAuthConnector/AcmeCrm.Tests/AcmeCrm.Tests.csproj" />
+    <Project Path="OAuthConnector/AcmeCrm/AcmeCrm.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- Copies dependencies next to the Node assembly so the publish folder can be zipped as-is. -->
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <AssemblyName>Flowgear.Samples.OrderPricing</AssemblyName>
+    <RootNamespace>Flowgear.Samples.OrderPricing</RootNamespace>
+    <!-- Becomes the Node version in Flowgear. Increase it every time you publish a change. -->
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Pin exact versions so every build is repeatable. -->
+    <PackageReference Include="Flowgear.Sdk" Version="[2.0.0]" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Flowgear finds the FgNode Logo by file name among the assembly's embedded resources.
+         The SDK also lists every file in the project folder as None, so remove the logo there
+         to keep it to one item. -->
+    <None Remove="order-pricing.svg" />
+    <EmbeddedResource Include="order-pricing.svg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Lets the tests use the Node's constants and message formatters instead of copying them. -->
+    <InternalsVisibleTo Include="Flowgear.Samples.OrderPricing.Tests" />
+  </ItemGroup>
+
+</Project>
